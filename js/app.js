@@ -266,7 +266,19 @@
     <section class="grid lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] gap-8 items-center mb-12 fade-in">
       <div>
         <h1 class="text-5xl sm:text-6xl font-bold leading-[1.02] mb-4 text-balance">Take Sabbath’s message into the whole week.</h1>
-        <p class="text-lg text-stone-700 mb-6 max-w-xl">Read the sermon notes, open every Bible passage in one tap, dig deeper into the topic, then check what you learned. Score ${PASS_MARK}% or more on the quiz to earn a certificate.</p>
+        <p>"Your word is a lamp to my feet, and a light for my path." — Psalm 119:105</p>
+
+<p>        <br/>
+<ul>
+<li>Your pastor posts sermon notes here to help you understand each message better.</li>
+<li>Read the sermon notes.</li>
+<li>Learn more about the topic.</li>
+<li>Take a short quiz to see what you learned.</li>
+</ul>
+<hr/>
+Score 70% or higher on the quiz to earn a certificate.
+<br/>
+"Give diligence to present yourself approved by God, a workman who doesn't need to be ashamed, properly handling the Word of Truth." — 2 Timothy 2:15.</p>
         <div class="flex flex-wrap gap-3"><a href="#sermons" class="btn-primary no-underline">Browse sermon notes</a>${latest ? `<a href="#quiz-${latest.id}" class="btn-ghost no-underline">Quiz on the latest sermon</a>` : ''}</div>
         <dl class="flex flex-wrap gap-8 mt-8 text-sm"><div><dt class="text-stone-500">Sermons</dt><dd class="font-display text-3xl font-bold">${list.length}</dd></div><div><dt class="text-stone-500">Quizzes taken</dt><dd class="font-display text-3xl font-bold">${db.attempts.length}</dd></div><div><dt class="text-stone-500">Certificates earned</dt><dd class="font-display text-3xl font-bold">${certs}</dd></div></dl>
       </div>

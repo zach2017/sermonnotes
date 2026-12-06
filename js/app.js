@@ -265,7 +265,7 @@
     app().innerHTML = `
     <section class="grid lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] gap-8 items-center mb-12 fade-in">
       <div>
-        <h1 class="text-5xl sm:text-6xl font-bold leading-[1.02] mb-4 text-balance">Take Sunday’s message into the whole week.</h1>
+        <h1 class="text-5xl sm:text-6xl font-bold leading-[1.02] mb-4 text-balance">Take Sabbath’s message into the whole week.</h1>
         <p class="text-lg text-stone-700 mb-6 max-w-xl">Read the sermon notes, open every Bible passage in one tap, dig deeper into the topic, then check what you learned. Score ${PASS_MARK}% or more on the quiz to earn a certificate.</p>
         <div class="flex flex-wrap gap-3"><a href="#sermons" class="btn-primary no-underline">Browse sermon notes</a>${latest ? `<a href="#quiz-${latest.id}" class="btn-ghost no-underline">Quiz on the latest sermon</a>` : ''}</div>
         <dl class="flex flex-wrap gap-8 mt-8 text-sm"><div><dt class="text-stone-500">Sermons</dt><dd class="font-display text-3xl font-bold">${list.length}</dd></div><div><dt class="text-stone-500">Quizzes taken</dt><dd class="font-display text-3xl font-bold">${db.attempts.length}</dd></div><div><dt class="text-stone-500">Certificates earned</dt><dd class="font-display text-3xl font-bold">${certs}</dd></div></dl>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sermon Notes Hub</title>
+<meta name="description" content="Sermon notes, Scripture links, quizzes and certificates for church members.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,500;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!-- Tailwind CSS (browser build) -->
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.1.11"></script>
+<style type="text/tailwindcss">
+  @theme {
+    --color-brand: #2f5d50;
+    --color-brand-dark: #22453b;
+    --color-brand-soft: #e4eeea;
+    --color-clay: #b85a32;
+    --color-clay-soft: #f6e5dc;
+    --color-linen: #f7f5f0;
+    --color-ink: #1d2321;
+    --font-display: "Crimson Pro", Georgia, "Times New Roman", serif;
+    --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  @layer base {
+    body { @apply bg-linen text-ink font-sans antialiased; }
+    h1, h2, h3 { @apply font-display; }
+    input, select, textarea { @apply text-base; }
+    a { @apply underline-offset-2; }
+  }
+  @utility btn { @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 font-semibold min-h-11 transition cursor-pointer focus:outline-none focus-visible:ring-4 focus-visible:ring-brand/30 disabled:opacity-50; }
+  @utility btn-primary { @apply btn bg-brand text-white hover:bg-brand-dark; }
+  @utility btn-accent { @apply btn bg-clay text-white hover:brightness-95; }
+  @utility btn-ghost { @apply btn bg-white text-ink border border-stone-300 hover:bg-stone-50; }
+  @utility btn-sm { @apply px-3 py-1.5 min-h-9 text-sm; }
+  @utility field { @apply w-full rounded-lg border border-stone-300 bg-white px-3 py-2.5 focus:border-brand focus:outline-none focus:ring-4 focus:ring-brand/20; }
+  @utility label { @apply block text-sm font-semibold mb-1.5; }
+  @utility card { @apply bg-white rounded-2xl border border-stone-200 shadow-sm; }
+  @utility chip { @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold; }
+  @utility verse { @apply font-semibold text-brand underline decoration-brand/40 hover:decoration-brand; }
+</style>
+<style>
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+  .fade-in { animation: fade .25s ease-out; }
+  @keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  .blank { border-bottom: 2px dashed #b85a32; padding: 0 .35em; cursor: pointer; display: inline-block; min-width: 3em; }
+  .blank.hidden-word { color: transparent; }
+  @media print {
+    header, footer, .no-print { display: none !important; }
+    body { background: #fff; }
+    .card { box-shadow: none; border: 0; }
+  }
+</style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+<header class="bg-brand text-white">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-wrap items-center gap-x-6 gap-y-2 py-3">
+    <a href="#home" class="flex items-center gap-2.5 no-underline text-white mr-auto">
+      <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#fff" opacity=".14"/><path d="M16 6v20M10 12h12" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M7 25c3-2 6-2 9 0 3-2 6-2 9 0" stroke="#f6e5dc" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>
+      <span class="font-display text-2xl font-bold leading-none">Sermon Notes Hub</span>
+    </a>
+    <nav id="nav" class="flex flex-wrap items-center gap-1 text-sm font-semibold"></nav>
+  </div>
+</header>
+
+<main id="app" class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-8">
+  <p class="text-stone-500">Loading…</p>
+</main>
+
+<footer class="border-t border-stone-200 bg-white">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 text-sm text-stone-500 flex flex-wrap gap-x-6 gap-y-2 justify-between">
+    <p>Sermon Notes Hub · a static demo that stores everything in this browser (localStorage).</p>
+    <p class="flex gap-4"><a href="#verify" class="hover:text-brand">Verify a certificate</a><a href="#login" class="hover:text-brand">Pastor login</a></p>
+  </div>
+</footer>
+
+<div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden rounded-lg bg-ink text-white px-4 py-3 text-sm shadow-lg" role="status" aria-live="polite"></div>
+<div id="modal" class="fixed inset-0 z-40 hidden items-center justify-center bg-black/40 p-4"></div>
+
+<!-- jsPDF for PDF export -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="js/seed.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
